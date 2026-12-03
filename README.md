@@ -251,7 +251,68 @@ Beberapa kendala yang dapat ditemukan selama pengerjaan project antara lain:
 
    Solusi: Memeriksa lokasi file CSS dan alamat pemanggilan stylesheet pada template header.
 
-## 13. Kesimpulan
+
+## 13.  Pertanyaan Pemahaman
+
+**1. Jelaskan perbedaan class dan object dengan contoh.**
+
+Class merupakan cetak biru atau rancangan untuk membuat object, sedangkan object merupakan hasil dari class yang sudah dibuat. Contohnya, class `Mahasiswa` digunakan sebagai rancangan, kemudian `$mahasiswa1 = new Mahasiswa()` merupakan object yang dibuat dari class tersebut.
+
+**2. Apa fungsi constructor dan kapan `__construct()` dijalankan?**
+
+Constructor berfungsi untuk memberikan nilai awal pada property saat object dibuat. Method `__construct()` akan dijalankan secara otomatis ketika sebuah object dibuat menggunakan keyword `new`.
+
+**3. Jelaskan perbedaan public, private, dan protected.**
+
+- `public`: dapat diakses dari dalam maupun luar class.
+- `private`: hanya dapat diakses dari dalam class itu sendiri.
+- `protected`: dapat diakses dari class itu sendiri dan class turunannya.
+
+**4. Apa fungsi `$this` di dalam method class?**
+
+`$this` digunakan untuk merujuk pada object yang sedang digunakan. Dengan `$this`, kita dapat mengakses property maupun method milik object tersebut, misalnya `$this->nama`.
+
+**5. Mengapa class library tidak langsung menghasilkan halaman ketika file class dibuka?**
+
+Karena class library hanya berisi definisi class, property, dan method. Untuk menjalankannya, file class harus dipanggil menggunakan `require_once` atau `include`, kemudian dibuat object dan method-nya dipanggil.
+
+**6. Jelaskan alur penggunaan class Form dari membuat object hingga menampilkan form.**
+
+Pertama, file `Form.php` dipanggil menggunakan `require_once`. Setelah itu, dibuat object dari class Form. Kemudian field ditambahkan menggunakan method `addField()`. Terakhir, method `displayForm()` dipanggil untuk menampilkan form pada halaman.
+
+**7. Apa tanggung jawab class Database?**
+
+Class Database bertanggung jawab mengatur koneksi ke database dan menjalankan operasi pengelolaan data, seperti mengambil, menambahkan, mengubah, dan menghapus data barang.
+
+**8. Mengapa konfigurasi koneksi dipisahkan dari class Database?**
+
+Agar pengaturan koneksi database lebih mudah dikelola dan tidak bercampur dengan proses pengolahan data. Jika terdapat perubahan host, username, password, atau nama database, pengaturan cukup diubah melalui file `config.php`.
+
+**9. Apa perbedaan module dan template?**
+
+Module berisi halaman atau fitur aplikasi, seperti daftar barang, tambah barang, ubah barang, dan hapus barang. Sementara itu, template berisi bagian tampilan yang digunakan bersama, seperti header, sidebar, dan footer.
+
+**10. Apa fungsi index.php sebagai front controller?**
+
+`index.php` berfungsi sebagai pintu masuk utama aplikasi. File ini menerima request, membaca URL, menentukan route yang sesuai, kemudian memanggil halaman module yang diminta.
+
+**11. Bagaimana .htaccess meneruskan URL ke index.php?**
+
+`.htaccess` menggunakan aturan URL rewrite dari Apache untuk meneruskan permintaan URL ke `index.php`. Dengan begitu, pengguna dapat mengakses halaman melalui URL yang lebih sederhana tanpa harus menuliskan nama file PHP secara langsung.
+
+**12. Mengapa router perlu whitelist route?**
+
+Whitelist route digunakan untuk membatasi halaman yang boleh diakses melalui router. Dengan demikian, pengguna tidak dapat sembarangan memanggil file atau halaman yang tidak terdaftar dalam aplikasi.
+
+**13. Apa risiko SQL injection dan bagaimana prepared statement membantu menguranginya?**
+
+SQL injection merupakan serangan yang memanfaatkan input pengguna untuk memanipulasi perintah SQL. Prepared statement membantu mengurangi risiko tersebut dengan memisahkan perintah SQL dari nilai input yang dikirimkan pengguna.
+
+**14. Jelaskan alur request browser hingga konten modul ditampilkan.**
+
+Alur request dimulai ketika browser mengirim permintaan ke server. Apache memproses aturan `.htaccess`, kemudian meneruskan request ke `index.php`. Selanjutnya, router membaca URL dan menentukan module yang sesuai. Template menyiapkan tampilan halaman, kemudian module menjalankan fitur yang diminta. Setelah itu, hasilnya dikirim kembali ke browser untuk ditampilkan.
+
+## 14. Kesimpulan
 
 Melalui praktikum ini, konsep Object-Oriented Programming (OOP) dan framework modular pada PHP dapat diterapkan dalam pengembangan aplikasi pengelolaan data barang.
 
